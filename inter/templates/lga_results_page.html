@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LGA Results</title>
+</head>
+<body>
+
+<h2>Select Local Government</h2>
+
+<select id="lga_select">
+    <option value="">-- Select LGA --</option>
+    {% for lga in lgas %}
+        <option value="{{ lga.lga_id }}">{{ lga.lga_name }}</option>
+    {% endfor %}
+</select>
+
+<hr>
+
+<h3>Total Votes: <span id="total_votes">0</span></h3>
+
+<table border="1" width="40%">
+    <thead>
+        <tr>
+            <th>Party</th>
+            <th>Total Score</th>
+        </tr>
+    </thead>
+    <tbody id="party_results"></tbody>
+</table>
+
+<script>
+    document.getElementById("lga_select").addEventListener("change", function () {
+        const lgaId = this.value;
+
+        if (lgaId === "") {
+            document.getElementById("total_votes").textContent = 0;
+            document.getElementById("party_results").innerHTML = "";
+            return;
+        }
+
+        fetch(`/get-lga-total/${lgaId}/`)
+            .then(response => response.json())
+            .then(data => {
+
+                // Update total votes
+                document.getElementById("total_votes").textContent = data.overall_total;
+
+                // Clear table rows
+                const tbody = document.getElementById("party_results");
+                tbody.innerHTML = "";
+
+                // Append rows
+                data.party_totals.forEach(function (item) {
+                    const row = document.createElement("tr");
+
+                    const pCell = document.createElement("td");
+                    pCell.textContent = item.party_abbreviation;
+
+                    const sCell = document.createElement("td");
+                    sCell.textContent = item.total_score;
+
+                    row.appendChild(pCell);
+                    row.appendChild(sCell);
+
+                    tbody.appendChild(row);
+                });
+
+            })
+            .catch(error => {
+                console.error("Error fetching LGA results:", error);
+            });
+    });
+</script>
+
+</body>
+</html>

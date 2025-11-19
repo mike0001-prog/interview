@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table style="width: 100%;" border="1">
+        <thead>
+          <th>party</th>
+        <th> score</th>  
+            <th>polling unit</th>
+        </thead>
+        
+          {% for p in polling_unit %}
+           
+        {% for a in announced_result %}
+            {% if p.uniqueid|slugify == a.polling_unit_uniqueid|slugify %}
+                <tr>
+              
+                <td>{{a.party_abbreviation }}: </td>  
+                <td>{{ a.party_score}}</td>
+                  <td>polling unit: {{ p.polling_unit_name  }}</td>
+                </tr>
+                 {% endif %}
+        {% endfor %}
+    {% endfor %}
+    </table>
+</body>
+</html>

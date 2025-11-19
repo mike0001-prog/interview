@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>
+        select LocaL goverment to check the results of its polling units
+    </p>
+    <select name="lga" id="lga">
+        <option value="">Select LGA</option>
+        {% for l in lga %}      
+        <option value="{{l.lga_id}}">{{ l.lga_name }}</option>
+        
+        {% endfor %}
+    </select>
+   
+      <select name="" id="">
+          {% for p in polling_unit %}
+            {% for key,value in scores.items %}
+            {% if key|slugify == p.uniqueid|slugify %}
+              <option id="{{p.lga_id}}" class="m-{{p.lga_id}}" value="{{ value }}">{{key}}, {{ value }}</option>
+            {% endif %}
+              {% endfor %}
+        {% endfor %}
+      </select>
+    
+    <script>
+        document.getElementById("lga").addEventListener("change",function () {
+            console.log(this.value)
+            const polling = document.querySelectorAll(`.m-${parseInt(this.value)}`)
+            const pollingValue = [...polling].map((poll)=>{
+                return poll.value
+            })
+            console.log(pollingValue)
+            sum = 0
+            for(let i = 0; i<=pollingValue.length;i++){
+                sum+=pollingValue[i]
+            }
+            
+        })
+    </script>
+</body>
+</html>

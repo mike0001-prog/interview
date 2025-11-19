@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Polling Unit Results</title>
+</head>
+<body>
+
+<h2>Add New Polling Unit & Party Results</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <h3>Polling Unit Information</h3>
+    {{ pu_form.as_p }}
+
+    <h3>Party Results</h3>
+    {% for field in result_form %}
+        <p>{{ field.label }}: {{ field }}</p>
+    {% endfor %}
+
+    <button type="submit">Submit Results</button>
+</form>
+
+</body>
+</html>
